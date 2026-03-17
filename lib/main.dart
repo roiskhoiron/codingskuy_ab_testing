@@ -1,12 +1,20 @@
 import 'package:codingskuy_ab_testing/firebase_options.dart';
+import 'package:codingskuy_ab_testing/services/ab_testing_service.dart';
 import 'package:firebase_core/firebase_core.dart' show Firebase;
 import 'package:flutter/material.dart';
 
 Future<void> main() async {
+  // Ensure that Flutter bindings are initialized before any asynchronous operations
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Initialize Firebase with the default options for the current platform
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
+
+  // Initialize the A/B testing service to fetch remote config values before running the app
+  await ABTestingService.instance.initialize();
+
   runApp(const MyApp());
 }
 

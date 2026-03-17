@@ -1,0 +1,40 @@
+import 'package:firebase_remote_config/firebase_remote_config.dart';
+
+class ABTestingService {
+  // Private constructor as we want to implement a singleton pattern
+  ABTestingService._();
+  static final ABTestingService instance = ABTestingService._();
+
+  // protepty to hold the firebase remote config instance and analytics instance
+  final _remoteConfig = FirebaseRemoteConfig.instance;
+
+  // Key Remote Config key for controlling the A/B test from the Firebase console
+  static const String kButtonColorKey = 'button_color';
+  static const String kCTAText = 'cta_button_text';
+  static const String kShowBanner = 'show_promo_banner';
+
+  // Default values (Variant A = Control group)
+  static const Map<String, dynamic> _defaultValues = {
+    kButtonColorKey: 'blue', // Variant A (Control)
+    kCTAText: 'Buy Now', // Variant A (Control)
+    kShowBanner: false, // Variant A (Control)
+  };
+
+  // Method to initialize Remote Config and fetch values
+  Future<void> initialize() async {
+    // set Config settings (optional, but can be useful for development)
+    await _remoteConfig.setConfigSettings(RemoteConfigSettings(
+      fetchTimeout: const Duration(seconds: 10), // how long to wait for a response
+      // how often to fetch new values, useful for testing to set to 0,
+      // but in production you might want to set it to a higher value like 12 or 24 hours
+      minimumFetchInterval: const Duration(minutes: 0),
+    ));
+
+    // Set default values for Remote Config parameters
+    await _remoteConfig.setDefaults(_defaultValues);
+
+    // Fetch and activate the Remote Config values
+    await _remoteConfig.fetchAndActivate();
+  }
+
+}
