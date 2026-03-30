@@ -1,8 +1,12 @@
 import 'package:codingskuy_ab_testing/firebase_options.dart';
+import 'package:codingskuy_ab_testing/screens/feature_page.dart';
 import 'package:codingskuy_ab_testing/screens/home_screen.dart';
 import 'package:codingskuy_ab_testing/services/ab_testing_service.dart';
 import 'package:firebase_core/firebase_core.dart' show Firebase;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+
+import 'helper/app_theme.dart';
 
 Future<void> main() async {
   // Ensure that Flutter bindings are initialized before any asynchronous operations
@@ -27,25 +31,28 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+
+      routes: <String, WidgetBuilder>{
+        '/': (BuildContext context) => const FeaturePage(),
+        '/game': (BuildContext context) => const GameRoute()
+      },
       theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        primaryColor: AppTheme.primary,
+        primaryColorDark: AppTheme.primaryDark,
+        textTheme: GoogleFonts.acmeTextTheme().copyWith(
+            displayMedium: GoogleFonts.ubuntuMono(
+              fontSize: 16,
+              fontWeight: FontWeight.bold,
+            )),
+        buttonTheme: ButtonThemeData(
+          buttonColor: AppTheme.accent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+          ),
+          textTheme: ButtonTextTheme.primary,
+        ), colorScheme: ColorScheme.fromSwatch().copyWith(secondary: AppTheme.accent),
       ),
-      home: const HomeScreen(),
+      // home: const HomeScreen(),
     );
   }
 }
