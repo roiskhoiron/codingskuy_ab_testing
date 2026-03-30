@@ -20,9 +20,9 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import '../helper/app_theme.dart';
 
-class FeaturePage extends StatelessWidget {
+class WelcomePage extends StatelessWidget {
 
-  const FeaturePage({Key? key}): super(key: key);
+  const WelcomePage({Key? key}): super(key: key);
 
   @override
   Widget build(BuildContext context) {

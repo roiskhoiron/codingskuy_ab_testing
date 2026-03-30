@@ -1,5 +1,6 @@
 import 'package:codingskuy_ab_testing/firebase_options.dart';
 import 'package:codingskuy_ab_testing/screens/feature_page.dart';
+import 'package:codingskuy_ab_testing/screens/game_page.dart';
 import 'package:codingskuy_ab_testing/screens/home_screen.dart';
 import 'package:codingskuy_ab_testing/services/ab_testing_service.dart';
 import 'package:firebase_core/firebase_core.dart' show Firebase;
@@ -33,7 +34,8 @@ class MyApp extends StatelessWidget {
       title: 'Flutter Demo',
 
       routes: <String, WidgetBuilder>{
-        '/': (BuildContext context) => const FeaturePage(),
+        '/': (BuildContext context) => const HomeScreen(),
+        '/wellcom': (BuildContext context) => const WelcomePage(),
         '/game': (BuildContext context) => const GamePage()
       },
       theme: ThemeData(

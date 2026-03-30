@@ -104,6 +104,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   await _ab.logPurchase(value: 99000, currency: 'IDR');
 
                   if (!mounted) return;
+                  Navigator.of(context).pushNamed('/wellcome');
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text('Event "cta_button_pressed" terkirim ke Analytics!'),
