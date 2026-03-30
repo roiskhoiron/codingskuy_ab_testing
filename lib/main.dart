@@ -5,6 +5,7 @@ import 'package:codingskuy_ab_testing/screens/home_screen.dart';
 import 'package:codingskuy_ab_testing/services/ab_testing_service.dart';
 import 'package:firebase_core/firebase_core.dart' show Firebase;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'helper/app_theme.dart';
@@ -12,6 +13,11 @@ import 'helper/app_theme.dart';
 Future<void> main() async {
   // Ensure that Flutter bindings are initialized before any asynchronous operations
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    statusBarIconBrightness: Brightness.dark,
+  ));
 
   // Initialize Firebase with the default options for the current platform
   await Firebase.initializeApp(
@@ -35,7 +41,7 @@ class MyApp extends StatelessWidget {
 
       routes: <String, WidgetBuilder>{
         '/': (BuildContext context) => const HomeScreen(),
-        '/wellcom': (BuildContext context) => const WelcomePage(),
+        '/wellcome': (BuildContext context) => const WelcomePage(),
         '/game': (BuildContext context) => const GamePage()
       },
       theme: ThemeData(
