@@ -34,7 +34,7 @@ class MyApp extends StatelessWidget {
 
       routes: <String, WidgetBuilder>{
         '/': (BuildContext context) => const FeaturePage(),
-        '/game': (BuildContext context) => const GameRoute()
+        '/game': (BuildContext context) => const GamePage()
       },
       theme: ThemeData(
         primaryColor: AppTheme.primary,
